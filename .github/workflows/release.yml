@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download frpc.exe and WinSW
+        shell: pwsh
+        run: |
+          $frp = (Invoke-RestMethod https://api.github.com/repos/fatedier/frp/releases/latest).tag_name.TrimStart('v')
+          Invoke-WebRequest "https://github.com/fatedier/frp/releases/download/v$frp/frp_${frp}_windows_amd64.zip" -OutFile frp.zip
+          Expand-Archive frp.zip -DestinationPath frp_tmp
+          Copy-Item "frp_tmp\frp_${frp}_windows_amd64\frpc.exe" resources\frpc.exe
+
+          $winsw = (Invoke-RestMethod https://api.github.com/repos/winsw/winsw/releases/latest).assets |
+            Where-Object name -eq 'WinSW-x64.exe'
+          Invoke-WebRequest $winsw.browser_download_url -OutFile resources\winsw-template.exe
+
+      - run: npm run build
+
+      - run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
