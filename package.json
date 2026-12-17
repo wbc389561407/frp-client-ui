@@ -1,6 +1,6 @@
 {
   "name": "frp-client-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "FRP Client Windows UI - Manage frpc configs and services with a graphical interface",
   "author": "WorkBuddy",
   "license": "MIT",
