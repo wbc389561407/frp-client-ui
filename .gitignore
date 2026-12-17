@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Release / packaging output
+release/
+release-v*/
+
+# Bundled binaries (downloaded, not source code)
+resources/*.exe
+resources/*.zip
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# WorkBuddy internal
+.workbuddy/
+
+# Data directory (runtime data)
+data/

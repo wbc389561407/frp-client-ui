@@ -1,0 +1,15 @@
+Place the following files in this directory before building:
+
+1. frpc.exe
+   Download from: https://github.com/fatedier/frp/releases
+   Choose: frp_*_windows_amd64.zip -> extract frpc.exe
+   Place as: resources/frpc.exe
+
+2. winsw-template.exe
+   Download from: https://github.com/winsw/winsw/releases
+   Choose: WinSW-x64.exe
+   Rename to: resources/winsw-template.exe
+
+3. icon.ico
+   Application icon (256x256 ICO format recommended)
+   Place as: resources/icon.ico AND build/icon.ico
