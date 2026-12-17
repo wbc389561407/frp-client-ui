@@ -26,3 +26,4 @@ publish:
   provider: github
   owner: wbc389561407
   repo: frp-client-ui
+  releaseType: release
